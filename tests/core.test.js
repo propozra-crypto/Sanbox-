@@ -26,7 +26,7 @@ test('песок падает и вытесняет воду вместе с е�
 test('реестр и границы защищают сетку', () => {
   const g = new Grid(2, 2); g.set(-1, 1, SAND); g.set(0, 0, 400);
   assert.deepEqual([...g.elements], [AIR, AIR, AIR, AIR]);
-  assert.deepEqual(elements.map(e => e.name), ['Воздух', 'Вода', 'Песок', 'Лёд', 'Водяной пар', 'Стекло', 'Серебро', 'Алюминий']);
+  assert.deepEqual(elements.slice(0, 8).map(e => e.name), ['Воздух', 'Вода', 'Песок', 'Лёд', 'Водяной пар', 'Стекло', 'Серебро', 'Алюминий']);
 });
 test('вода растекается по нижней границе', () => {
   const g = new Grid(3, 2); g.set(1, 1, WATER);

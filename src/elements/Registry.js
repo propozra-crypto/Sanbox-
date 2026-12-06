@@ -1,3 +1,5 @@
+import { reactiveMaterials } from './categories/reactive.js';
+import { machineMaterials } from './categories/machines.js';
 // Приблизительные свойства при 20–25 °C и атмосферном давлении.
 // Плотность кг/м³, теплоёмкость Дж/(кг·К), теплопроводность Вт/(м·К),
 // удельное электрическое сопротивление Ом·м, напряжённость пробоя В/м.
@@ -10,6 +12,9 @@ export const elements = Object.freeze([
   Object.freeze({ id: STEAM, name: 'Водяной пар', description: 'Газ', color: [185,198,210], density: 0.598, heatCapacity: 2000, conductivity: 0.025, resistivity: 1e16, breakdownField: 3e6, state: 'gas', transparent: true, refractiveIndex: 1.0003, initialTemperature: 100, boil: { temperature: 100, latentHeat: 2257000, target: WATER } }),
   Object.freeze({ id: GLASS, name: 'Стекло', description: 'Твёрдое тело', color: [130,180,190], density: 2500, heatCapacity: 840, conductivity: 1, resistivity: 1e12, breakdownField: 1e7, state: 'solid', tensileStrength: 40, brittle: true, transparent: true, refractiveIndex: 1.5 }),
   Object.freeze({ id: SILVER, name: 'Серебро', description: 'Металл', color: [200,210,220], density: 10490, heatCapacity: 235, conductivity: 429, resistivity: 1.59e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 170, reflective: true }),
-  Object.freeze({ id: ALUMINUM, name: 'Алюминий', description: 'Металл', color: [165,177,185], density: 2700, heatCapacity: 897, conductivity: 237, resistivity: 2.65e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 90, reflective: true })
+  Object.freeze({ id: ALUMINUM, name: 'Алюминий', description: 'Металл', color: [165,177,185], density: 2700, heatCapacity: 897, conductivity: 237, resistivity: 2.65e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 90, reflective: true }),
+  ...reactiveMaterials,
+  ...machineMaterials
 ]);
-export const getElement = id => elements[id];
+const byId = new Map(elements.map(element => [element.id, element]));
+export const getElement = id => byId.get(id);

@@ -25,7 +25,7 @@ export class UI {
     heat.addEventListener('click', () => { this.heating = !this.heating; this.lighting = false; this.shocking = false; shock.setAttribute('aria-pressed','false'); light.setAttribute('aria-pressed', 'false'); heat.setAttribute('aria-pressed', String(this.heating)); this.updateSelection(palette); });
     const brush = document.querySelector('#brush');
     brush.addEventListener('input', () => { this.radius = Number(brush.value); document.querySelector('#brush-value').textContent = brush.value; });
-    document.querySelector('#clear').addEventListener('click', () => { grid.clear(); simulation.acoustics.clear(); simulation.optics.photons = []; });
+    document.querySelector('#clear').addEventListener('click', () => { grid.clear(); simulation.acoustics.clear(); simulation.optics.photons = []; simulation.machines.latched.fill(0); });
     const thermal = document.querySelector('#thermal');
     thermal.addEventListener('click', () => { renderer.thermal = !renderer.thermal; thermal.setAttribute('aria-pressed', String(renderer.thermal)); });
     canvas.addEventListener('pointerdown', event => {
