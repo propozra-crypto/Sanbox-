@@ -1,5 +1,5 @@
 import { AIR, WATER, STEAM, getElement } from '../elements/Registry.js';
-import { OXYGEN, HYDROGEN, METHANE, CARBON_DIOXIDE, SODIUM, SODIUM_HYDROXIDE } from '../elements/categories/reactive.js';
+import { OXYGEN, HYDROGEN, METHANE, CARBON_DIOXIDE, SODIUM, SODIUM_HYDROXIDE, LIQUID_OXYGEN } from '../elements/categories/reactive.js';
 import { addEnergy } from './PhaseTransitions.js';
 
 // Стехиометрия в молях; теплоты — приблизительные значения Дж на моль реакции.
@@ -17,13 +17,14 @@ export class Chemistry {
     for(let y=0;y<g.height;y++) for(let x=0;x<g.width;x++) {
       const i=y*g.width+x; if(this.used[i]) continue;
       const mi=getElement(g.elements[i]);
-      if (![HYDROGEN,METHANE,OXYGEN,SODIUM,WATER].includes(mi.id) && !(mi.custom && mi.reaction!=='none')) continue;
+      if (![HYDROGEN,METHANE,OXYGEN,LIQUID_OXYGEN,SODIUM,WATER].includes(mi.id) && !(mi.custom && mi.reaction!=='none')) continue;
       for(const [dx,dy] of [[1,0],[0,1]]) {
         if(!g.inBounds(x+dx,y+dy)) continue;
         const j=(y+dy)*g.width+x+dx; if(this.used[j]) continue;
         const mj=getElement(g.elements[j]);
-        if (![HYDROGEN,METHANE,OXYGEN,SODIUM,WATER].includes(mj.id) && !(mj.custom && mj.reaction!=='none')) continue;
+        if (![HYDROGEN,METHANE,OXYGEN,LIQUID_OXYGEN,SODIUM,WATER].includes(mj.id) && !(mj.custom && mj.reaction!=='none')) continue;
         const customIds = new Map();
+        if(mi.id===LIQUID_OXYGEN || mj.id===LIQUID_OXYGEN) customIds.set(OXYGEN,LIQUID_OXYGEN);
         for(const k of [i,j]) { const material=getElement(g.elements[k]); if(material.custom && material.reaction==='hydrogen') customIds.set(HYDROGEN,material.id); if(material.custom && material.reaction==='methane') customIds.set(METHANE,material.id); }
         const reaction=reactions.map(r=>customIds.size?{...r,reactants:r.reactants.map(a=>[customIds.get(a[0]) ?? a[0],a[1],a[2]])}:r).find(r => r.reactants.some(a=>a[0]===g.elements[i]) && r.reactants.some(a=>a[0]===g.elements[j]) && g.elements[i]!==g.elements[j]);
         if(reaction && Math.max(g.temperature[i],g.temperature[j]) >= reaction.minTemperature && this.apply(reaction,i,j)) break;

@@ -1,6 +1,7 @@
 import { elements, AIR, SAND, getElement } from '../elements/Registry.js';
 import { addEnergy } from '../physics/PhaseTransitions.js';
 import { catalog } from '../elements/Catalog.js';
+import { linkedElement } from '../elements/CatalogLinks.js';
 import { ModCreator, modToJSON } from './ModCreator.js';
 import { saveSlot, loadSlot, preset } from './Scenes.js';
 
@@ -36,7 +37,10 @@ export class UI {
   renderPalette() {
     for(const b of $('#categories').children)b.setAttribute('aria-pressed',String(b.dataset.tab===this.category));
     const active=elements.map(e=>({key:`r:${e.id}`,name:e.name,formula:e.formula||formulas[e.id]||'',category:categoryFor(e),color:`rgb(${e.color.join(',')})`,element:e}));
-    const references=catalog.map(e=>({key:`c:${e.id}`,name:e.name,formula:e.formula,category:referenceCategory(e),color:e.color,reference:e}));
+    const references=catalog.map(e=>{
+      const element=linkedElement(e);
+      return {key:`c:${e.id}`,name:e.name,formula:e.formula,category:referenceCategory(e),color:element?`rgb(${element.color.join(',')})`:e.color,...(element?{element}:{reference:e})};
+    });
     const query=normalize($('#search').value), all=[...active,...references].filter(item=>
       (this.category==='Все'||(this.category==='Избранное'?this.favorites.has(item.key):item.category===this.category)) && (!query||normalize(`${item.name} ${item.formula}`).includes(query)));
     const list=$('#elements');list.replaceChildren();

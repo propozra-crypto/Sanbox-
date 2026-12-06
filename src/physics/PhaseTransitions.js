@@ -28,7 +28,9 @@ export function addEnergy(grid, i, joules) {
       grid.temperature[i] = Math.max(ABSOLUTE_ZERO, grid.temperature[i] + remaining / capacity);
       return;
     }
-    const threshold = transition.temperature;
+    // Температура хранится в Float32: граница должна иметь ту же точность,
+    // иначе округление создаёт ложную «недогретую» долю на каждом обращении.
+    const threshold = Math.fround(transition.temperature);
     const distance = (threshold - grid.temperature[i]) * capacity;
     if ((rising && distance > 0) || (!rising && distance < 0)) {
       const used = Math.min(Math.abs(remaining), Math.abs(distance)) * Math.sign(remaining);
