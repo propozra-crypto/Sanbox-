@@ -45,3 +45,9 @@ test('ссылки на газы не путают химические элем
 });
 
 test('незарегистрированный фермий не связывается с жидким азотом',()=>{ assert.equal(linkedElement(catalog.find(c=>c.id==='элемент-100')),undefined); });
+test('галлий плавится и кристаллизуется, сохраняя массу и скрытую теплоту',()=>{
+ const g=new Grid(1,1);g.set(0,0,131);g.temperature[0]=29.7646;const mass=g.mass[0],heat=mass*80175;
+ addEnergy(g,0,heat/2);assert.equal(g.elements[0],131);addEnergy(g,0,heat/2);assert.equal(g.elements[0],201);assert.equal(g.mass[0],mass);
+ addEnergy(g,0,-heat);assert.equal(g.elements[0],131);assert.equal(g.mass[0],mass);
+ assert.equal(linkedElement(catalog.find(c=>c.id==='элемент-31-жидкость')).id,201);
+});

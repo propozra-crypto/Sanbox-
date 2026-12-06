@@ -18,8 +18,9 @@ export const elements = [
   ...reactiveMaterials,
   ...referenceElements.map(e => Object.freeze({
     ...e, color: [1,3,5].map(i => parseInt(e.color.slice(i,i+2),16)),
-    description: e.atomicNumber === 7 ? 'Азот: моделируется кипение и конденсация' : 'Элемент: свойства при 25 °C; переходы и реакции пока не моделируются',
+    description: e.atomicNumber === 7 ? 'Азот: моделируется кипение и конденсация' : e.atomicNumber === 31 ? 'Галлий: моделируется плавление и затвердевание' : 'Элемент: свойства при 25 °C; переходы и реакции пока не моделируются',
     ...(e.atomicNumber === 7 ? { boil: { temperature: -195.8, latentHeat: 199180, target: 200 } } : {}),
+    ...(e.atomicNumber === 31 ? { melt: { temperature: 29.7646, latentHeat: 80175, target: 201 }, resistivity: 2.7e-7 } : {}),
     breakdownField: Infinity, transparent: e.state === 'gas',
     reflective: e.atomicNumber === 80,
     // При неизвестном сопротивлении сеть рассматривает грань как разрыв.
@@ -27,6 +28,9 @@ export const elements = [
   Object.freeze({id:200, name:'Жидкий азот', formula:'N₂', state:'liquid', description:'Криогенная жидкость: кипение и конденсация при 1 атм',
     density:806.1, heatCapacity:2041.5, conductivity:0.1448, resistivity:null, breakdownField:Infinity,
     color:[145,195,216], initialTemperature:-196, boil:{temperature:-195.8,latentHeat:199180,target:107}}),
+  Object.freeze({id:201, name:'Жидкий галлий', formula:'Ga', state:'liquid', description:'Расплав галлия: свойства около точки плавления',
+    density:6095, heatCapacity:381.5, conductivity:32, resistivity:1/2.22e6, breakdownField:Infinity,
+    color:[185,189,197], initialTemperature:30, reflective:true, melt:{temperature:29.7646,latentHeat:80175,target:131}}),
   ...machineMaterials
 ];
 const byId = new Map(elements.map(element => [element.id, element]));
