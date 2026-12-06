@@ -18,7 +18,7 @@ test('все явные ссылки ведут на зарегистриров�
  assert.equal(catalog.find(e=>e.id==='Газы-0').name,'Кислород');
  assert.equal(catalog.find(e=>e.id==='Жидкости-15').name,'Жидкий кислород');
  assert.equal(catalog.find(e=>e.id==='Жидкости-0').name,'Дистиллированная вода');
- assert.equal(linkedElement(catalog.find(e=>e.name==='Азот')),undefined);
+ assert.equal(linkedElement(catalog.find(e=>e.id==='Газы-1')).formula,'N₂');
 });
 test('кислород постепенно конденсируется и испаряется, сохраняя массу',()=>{
  const g=new Grid(1,1);g.set(0,0,OXYGEN);g.temperature[0]=-182.96;

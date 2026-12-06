@@ -1,5 +1,6 @@
 import { reactiveMaterials } from './categories/reactive.js';
 import { machineMaterials } from './categories/machines.js';
+import { referenceElements } from './categories/elements_baseline.js';
 // Приблизительные свойства при 20–25 °C и атмосферном давлении.
 // Плотность кг/м³, теплоёмкость Дж/(кг·К), теплопроводность Вт/(м·К),
 // удельное электрическое сопротивление Ом·м, напряжённость пробоя В/м.
@@ -15,6 +16,17 @@ export const elements = [
   Object.freeze({ id: ALUMINUM, name: 'Алюминий', description: 'Металл', color: [165,177,185], density: 2700, heatCapacity: 897, conductivity: 237, resistivity: 2.65e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 90, reflective: true }),
   Object.freeze({ id: 14, name: 'Железо', formula: 'Fe', description: 'Металл', density: 7874, heatCapacity: 449, conductivity: 80, resistivity: 9.71e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 200, color: [149,156,160] }),
   ...reactiveMaterials,
+  ...referenceElements.map(e => Object.freeze({
+    ...e, color: [1,3,5].map(i => parseInt(e.color.slice(i,i+2),16)),
+    description: e.atomicNumber === 7 ? 'Азот: моделируется кипение и конденсация' : 'Элемент: свойства при 25 °C; переходы и реакции пока не моделируются',
+    ...(e.atomicNumber === 7 ? { boil: { temperature: -195.8, latentHeat: 199180, target: 200 } } : {}),
+    breakdownField: Infinity, transparent: e.state === 'gas',
+    reflective: e.atomicNumber === 80,
+    // При неизвестном сопротивлении сеть рассматривает грань как разрыв.
+  })),
+  Object.freeze({id:200, name:'Жидкий азот', formula:'N₂', state:'liquid', description:'Криогенная жидкость: кипение и конденсация при 1 атм',
+    density:806.1, heatCapacity:2041.5, conductivity:0.1448, resistivity:null, breakdownField:Infinity,
+    color:[145,195,216], initialTemperature:-196, boil:{temperature:-195.8,latentHeat:199180,target:107}}),
   ...machineMaterials
 ];
 const byId = new Map(elements.map(element => [element.id, element]));

@@ -5,9 +5,12 @@ import { getElement } from './Registry.js';
 export const catalogLinks = Object.freeze({
   'элемент-1':9, 'элемент-3':16, 'элемент-19':17, 'элемент-3-жидкость':34, 'элемент-11-жидкость':33, 'элемент-19-жидкость':35, 'элемент-8':8, 'элемент-11':12, 'элемент-13':7, 'элемент-26':14, 'элемент-47':6,
   'Газы-0':8, 'Газы-2':11, 'Газы-3':10, 'Газы-21':4, 'Газы-22':9,
-  'Жидкости-0':1, 'Жидкости-15':15, 'Минералы и материалы-10':5, 'Химические вещества-5':13, 'Химические вещества-6':19
+  'Жидкости-0':1, 'Жидкости-14':200, 'Газы-1':107, 'Газы-8':117, 'Газы-9':109, 'Газы-13':102, 'Газы-14':110, 'Газы-15':118, 'Газы-16':136, 'Газы-17':154, 'Жидкости-15':15, 'Минералы и материалы-10':5, 'Химические вещества-5':13, 'Химические вещества-6':19
 });
 export function linkedElement(entry) {
-  const id = catalogLinks[entry.id];
-  return id === undefined ? undefined : getElement(id);
+  const explicit = catalogLinks[entry.id];
+  if (explicit !== undefined) return getElement(explicit);
+  const match = /^элемент-(\d+)$/.exec(entry.id);
+  const material = match ? getElement(100 + Number(match[1])) : undefined;
+  return material?.atomicNumber === Number(match?.[1]) ? material : undefined;
 }

@@ -12,6 +12,7 @@ const stateNames={solid:'твёрдое',granular:'сыпучее',liquid:'жи�
 const tabs=['Все','Избранное','Механизмы','Металлы и сплавы','Газы','Жидкости','Минералы','Химия и кислоты','Органика','Энергия','Таблица Менделеева','Моды (Свои)'];
 function categoryFor(e) {
   if(e.custom) return 'Моды (Свои)'; if(e.kind) return 'Механизмы';
+  if(e.atomicNumber) return e.state==='gas'?'Газы':e.state==='liquid'?'Жидкости':([5,14,15,16,32,33,34,52,53].includes(e.atomicNumber)?'Таблица Менделеева':'Металлы и сплавы');
   if([6,7,12,14,16,17,33,34,35].includes(e.id)) return 'Металлы и сплавы';
   if(e.state==='gas') return 'Газы'; if(e.state==='liquid') return 'Жидкости';
   if([2,3,5].includes(e.id)) return 'Минералы'; if(e.state==='plasma') return 'Энергия'; return 'Химия и кислоты';

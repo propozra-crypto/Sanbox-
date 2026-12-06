@@ -22,6 +22,7 @@ export class Electrics {
       // Последовательные половины двух клеток, площадь грани = CELL_SIZE².
       const rhoA = field >= ma.breakdownField ? 1e-3 : ma.resistivity;
       const rhoB = field >= mb.breakdownField ? 1e-3 : mb.resistivity;
+      if (!Number.isFinite(rhoA) || !Number.isFinite(rhoB) || rhoA <= 0 || rhoB <= 0) return Infinity;
       return (rhoA + rhoB) / (2 * CELL_SIZE);
     };
     for (let i = 0; i < g.voltage.length; i++) if (Number.isFinite(g.electrode[i])) g.voltage[i] = g.electrode[i];
@@ -36,7 +37,7 @@ export class Electrics {
       if (j <= i) return;
       const r = resistance(i,j), dv = g.voltage[i] - g.voltage[j];
       const q = dv * dv / r * dt;
-      if (!Number.isFinite(q)) return;
+      if (!Number.isFinite(q) || q <= 0) return;
       const a = getElement(g.elements[i]), b = getElement(g.elements[j]);
       // Тепло распределено пропорционально сопротивлению половин клетки.
       const field = Math.abs(dv) / CELL_SIZE;
