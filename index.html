@@ -1,28 +1,40 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0c111b">
-  <title>Физическая Песочница</title>
-  <link rel="stylesheet" href="./styles/main.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c111b"><title>Физическая песочница</title><link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-  <main class="app">
-    <header><div><span class="eyebrow">НАУЧНАЯ ПЕСОЧНИЦА</span><h1>Физическая <span>Песочница</span></h1></div><span class="status"><i></i> СИМУЛЯЦИЯ</span></header>
-    <section class="workspace" aria-label="Поле симуляции">
-      <div class="workspace-top"><span>ПОЛЕ СИМУЛЯЦИИ</span><span>240 × 160</span></div>
-      <div class="canvas-wrap"><canvas id="simulation" width="240" height="160" aria-label="Поле для рисования веществами"></canvas></div>
-      <div class="workspace-bottom"><span><span class="dot"></span> ДВИЖОК АКТИВЕН</span><span>Нарисуйте вещество на поле</span></div>
-    </section>
-    <section class="controls" aria-label="Управление симуляцией">
-      <div class="section-heading"><div><span class="eyebrow">ПАЛИТРА</span><h2>Выберите вещество</h2></div><span class="hint">Коснитесь поля, чтобы рисовать</span></div>
-      <div id="elements" class="elements"></div>
-      <div class="toolbar"><label for="time-scale">Время</label><select id="time-scale" aria-label="Масштаб времени"><option value="1">×1</option><option value="10">×10</option><option value="50">×50</option></select><label for="brush">Размер кисти <strong id="brush-value">4</strong></label><input id="brush" type="range" min="1" max="12" value="4"><div class="actions"><button id="shock" type="button" aria-pressed="false">◈ <span>Удар</span></button><button id="light" type="button" aria-pressed="false">✦ <span>Свет</span></button><button id="catalog-open" type="button">☷ <span>Справочник</span></button><button id="heat" type="button" aria-pressed="false">♨ <span>Нагрев</span></button><button id="thermal" type="button" aria-pressed="false">◉ <span>Тепловизор</span></button><button id="clear" type="button">↺ <span>Очистить</span></button></div></div>
-      <p class="note">Этап 3 · Приближённая клеточная модель</p>
-    </section>
-  </main>
-  <dialog id="catalog"><div class="catalog-header"><h2>Справочник веществ</h2><button id="catalog-close" type="button">Закрыть</button></div><p>Справочные записи не добавляются на поле. Неизвестные свойства обозначены «нет данных».</p><input id="catalog-search" type="search" placeholder="Название или формула" aria-label="Поиск вещества"><div id="catalog-list"></div></dialog>
-  <script type="module" src="./src/main.js"></script>
-</body>
-</html>
+<main class="app">
+  <header class="app-header"><div><span class="eyebrow">НАУЧНАЯ ЛАБОРАТОРИЯ</span><h1>Физическая <span>песочница</span></h1></div><span id="status" class="status">● РАБОТАЕТ</span></header>
+  <section class="workspace" aria-label="Поле симуляции">
+    <div class="workspace-top"><span>ПОЛЕ СИМУЛЯЦИИ</span><span>240 × 160</span></div>
+    <div class="canvas-wrap"><canvas id="simulation" width="240" height="160" aria-label="Поле для рисования веществами"></canvas><div id="inspector" class="inspector" hidden></div><div id="scale" class="scale" hidden><div></div><span>−273 °C</span><span>+5000 °C</span></div></div>
+    <div class="workspace-bottom"><span><span class="dot"></span> КЛЕТОЧНАЯ МОДЕЛЬ</span><span id="hint">Рисуйте на поле</span></div>
+  </section>
+  <section class="controls" aria-label="Панель управления">
+    <div class="control-heading"><div><span class="eyebrow">ПАЛИТРА ВЕЩЕСТВ</span><h2>Материалы и инструменты</h2></div><button id="scenes-open" type="button">▤ Сцены</button></div>
+    <div class="search-row"><input id="search" type="search" placeholder="Поиск по названию или формуле" aria-label="Поиск по названию или формуле"><button id="mod-open" type="button">＋ Свой элемент</button></div>
+    <nav id="categories" class="categories" aria-label="Категории"></nav>
+    <div id="elements" class="elements" aria-label="Элементы"></div><p id="palette-note" class="palette-note"></p>
+    <div class="brush-row"><label for="brush">Кисть <strong id="brush-value">4</strong></label><input id="brush" type="range" min="1" max="25" value="4"><select id="shape" aria-label="Форма кисти"><option value="circle">Круг</option><option value="square">Квадрат</option><option value="frame">Рамка</option></select><label for="time-scale">Время</label><select id="time-scale"><option value="1">×1</option><option value="10">×10</option><option value="50">×50</option></select></div>
+    <div class="toolbar" aria-label="Инструменты">
+      <button id="pause" type="button">Ⅱ Пауза</button><button id="step" type="button">▸ +1 шаг</button><button id="clear" type="button">↺ Очистить</button><button id="erase" type="button" aria-pressed="false">◩ Ластик</button><button id="pick" type="button" aria-pressed="false">⌁ Пипетка</button><button id="inspect" type="button" aria-pressed="false">◎ Инспектор</button><button id="heat" type="button" aria-pressed="false">♨ Нагрев</button><button id="shock" type="button" aria-pressed="false">◈ Удар</button><button id="light" type="button" aria-pressed="false">✦ Свет</button>
+      <select id="view" aria-label="Режим отображения"><option value="normal">Обычный вид</option><option value="thermal">Тепловизор</option><option value="pressure">Давление и ветер</option><option value="electric">Электричество</option></select>
+    </div>
+  </section>
+</main>
+<dialog id="details-dialog"><div class="dialog-title"><h2 id="details-title">Справка</h2><button data-close="details-dialog">Закрыть</button></div><p id="details-text"></p></dialog>
+<dialog id="scenes-dialog"><div class="dialog-title"><h2>Сцены и сохранения</h2><button data-close="scenes-dialog">Закрыть</button></div><p>Пресеты заменят текущее поле и откроются на паузе.</p><div class="dialog-actions"><button data-preset="hydrogen">Водород в железном ящике</button><button data-preset="wind">Аэродинамическая труба</button><button data-preset="laboratory">Химическая лаборатория</button></div><p>Слоты хранятся только на этом устройстве.</p><div id="slots"></div></dialog>
+<dialog id="mod-dialog"><div class="dialog-title"><h2>Свой элемент</h2><button data-close="mod-dialog">Закрыть</button></div>
+  <p>Параметры пользователя не являются проверенными научными данными. Фазовые переходы по введённым температурам пока не моделируются.</p>
+  <label class="mode-toggle"><input id="json-mode" type="checkbox"> Редактор JSON</label>
+  <form id="mod-form" novalidate><div id="mod-fields" class="form-grid">
+    <label>Название на русском<input name="name" required maxlength="80" placeholder="Например: Новый материал"></label><label>Формула<input name="formula" maxlength="40" placeholder="Например: H2"></label>
+    <label>Цвет<input name="color" type="color" value="#a6b9c1"></label><label>Структура и состояние<select name="structureState"><option value="solid">Твёрдое кристаллическое</option><option value="amorphous">Твёрдое аморфное</option><option value="granular">Сыпучий порошок</option><option value="liquid">Жидкость</option><option value="gas">Газ</option><option value="plasma">Энергия</option></select></label>
+    <label>Плотность, кг/м³<input name="density" type="number" min="0.1" max="30000" placeholder="1000"></label><label>Плавление, °C<input name="meltingPoint" type="number" step="any" placeholder="Неизвестно"></label><label>Кипение, °C<input name="boilingPoint" type="number" step="any" placeholder="Неизвестно"></label><label>Теплопроводность, Вт/(м·К)<input name="thermalConductivity" type="number" step="any" placeholder="0,1"></label><label>Теплоёмкость, Дж/(кг·К)<input name="specificHeat" type="number" step="any" placeholder="1000"></label><label>Сопротивление, Ом·м<input name="resistivity" type="number" step="any" placeholder="1e12"></label><label>Прочность, МПа<input name="tensileStrength" type="number" step="any" placeholder="0"></label><label>Горючесть, %<input name="flammability" type="number" min="0" max="100" placeholder="0"></label><label>Базовая реакция<select name="reaction"><option value="none">Нет</option><option value="hydrogen">Горение водорода (H2)</option><option value="methane">Горение метана (CH4)</option></select></label>
+  </div><div id="json-fields" hidden><label>Данные элемента в формате JSON<textarea id="mod-json" rows="12" spellcheck="false" placeholder="Вставьте JSON объекта или массива"></textarea></label><button id="copy-json" type="button">Скопировать JSON</button></div><p id="mod-message" role="status"></p><div class="dialog-actions"><button type="submit">Сохранить элемент</button><button id="export-mods" type="button">Экспорт в .json</button><button id="import-mods" type="button">Импорт из .json</button><input id="mod-file" type="file" accept=".json,application/json" hidden></div></form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>

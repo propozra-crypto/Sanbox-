@@ -4,7 +4,7 @@ import { machineMaterials } from './categories/machines.js';
 // Плотность кг/м³, теплоёмкость Дж/(кг·К), теплопроводность Вт/(м·К),
 // удельное электрическое сопротивление Ом·м, напряжённость пробоя В/м.
 export const AIR = 0, WATER = 1, SAND = 2, ICE = 3, STEAM = 4, GLASS = 5, SILVER = 6, ALUMINUM = 7;
-export const elements = Object.freeze([
+export const elements = [
   Object.freeze({ id: AIR, name: 'Воздух', description: 'Газ', color: [16,25,36], density: 1.204, heatCapacity: 1005, conductivity: 0.026, resistivity: 1e16, breakdownField: 3e6, state: 'gas', refractiveIndex: 1.00027, transparent: true }),
   Object.freeze({ id: WATER, name: 'Вода', description: 'Жидкость', color: [56,151,219], density: 998.2, heatCapacity: 4182, conductivity: 0.6, resistivity: 1.82e5, breakdownField: 65e6, state: 'liquid', refractiveIndex: 1.333, transparent: true, melt: { temperature: 0, latentHeat: 334000, target: ICE }, boil: { temperature: 100, latentHeat: 2257000, target: STEAM } }),
   Object.freeze({ id: SAND, name: 'Песок', description: 'Сыпучее', color: [224,192,120], density: 2650, heatCapacity: 730, conductivity: 1.4, resistivity: 1e12, breakdownField: 1e7, state: 'granular' }),
@@ -13,8 +13,13 @@ export const elements = Object.freeze([
   Object.freeze({ id: GLASS, name: 'Стекло', description: 'Твёрдое тело', color: [130,180,190], density: 2500, heatCapacity: 840, conductivity: 1, resistivity: 1e12, breakdownField: 1e7, state: 'solid', tensileStrength: 40, brittle: true, transparent: true, refractiveIndex: 1.5 }),
   Object.freeze({ id: SILVER, name: 'Серебро', description: 'Металл', color: [200,210,220], density: 10490, heatCapacity: 235, conductivity: 429, resistivity: 1.59e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 170, reflective: true }),
   Object.freeze({ id: ALUMINUM, name: 'Алюминий', description: 'Металл', color: [165,177,185], density: 2700, heatCapacity: 897, conductivity: 237, resistivity: 2.65e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 90, reflective: true }),
+  Object.freeze({ id: 14, name: 'Железо', formula: 'Fe', description: 'Металл', density: 7874, heatCapacity: 449, conductivity: 80, resistivity: 9.71e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 200, color: [149,156,160] }),
   ...reactiveMaterials,
   ...machineMaterials
-]);
+];
 const byId = new Map(elements.map(element => [element.id, element]));
+export function registerCustom(element) {
+  if (!Number.isInteger(element.id) || element.id < 1000 || element.id > 65535 || byId.has(element.id)) throw new Error('Недопустимый или занятый номер элемента');
+  const frozen = Object.freeze(element); elements.push(frozen); byId.set(frozen.id, frozen); return frozen;
+}
 export const getElement = id => byId.get(id);
