@@ -21,8 +21,12 @@ export class Mechanics {
       const reverse = (this.tick + y) % 2 === 0, x = reverse ? g.width - 1 - n : n, i = y * g.width + x;
       if (this.moved[i]) continue;
       const material = getElement(g.elements[i]), d = reverse ? 1 : -1;
-      if (material.state === 'granular' || material.state === 'liquid') {
+      if (material.state === 'granular' || material.state === 'liquid' || material.movable) {
         const dirs = [[0,1],[d,1],[-d,1]];
+        if (material.movable && y > 0) {
+          const above=getElement(g.elements[(y-1)*g.width+x]);
+          if (above.state==='liquid' && above.density > material.density) dirs.unshift([0,-1]);
+        }
         // Воздействие соседнего потока на сыпучие частицы — эвристика.
         if (material.state === 'granular') {
           let vx=g.velocityX[i], vy=g.velocityY[i];

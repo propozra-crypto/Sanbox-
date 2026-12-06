@@ -1,11 +1,18 @@
 // Приближённые свойства вблизи нормальных условий; см. ограничения в README.
-export const OXYGEN=8, HYDROGEN=9, METHANE=10, CARBON_DIOXIDE=11, SODIUM=12, SODIUM_HYDROXIDE=13, LIQUID_OXYGEN=15;
+export const OXYGEN=8, HYDROGEN=9, METHANE=10, CARBON_DIOXIDE=11, SODIUM=12, SODIUM_HYDROXIDE=13, LIQUID_OXYGEN=15, LITHIUM=16, POTASSIUM=17, LITHIUM_HYDROXIDE=18, POTASSIUM_HYDROXIDE=19, MOLTEN_SODIUM=33, MOLTEN_LITHIUM=34, MOLTEN_POTASSIUM=35;
 export const reactiveMaterials = [
  {id:OXYGEN,name:'Кислород',formula:'O₂',state:'gas',density:1.33,heatCapacity:918,conductivity:0.0263,resistivity:1e16,color:[124,166,214],molarMass:0.031998,boil:{temperature:-182.96,latentHeat:213060,target:LIQUID_OXYGEN}},
  {id:LIQUID_OXYGEN,name:'Жидкий кислород',formula:'O₂',state:'liquid',density:1141,heatCapacity:1700,conductivity:0.15,resistivity:1e16,color:[132,200,225],molarMass:0.031998,initialTemperature:-190,boil:{temperature:-182.96,latentHeat:213060,target:OXYGEN},oxidizer:OXYGEN},
  {id:HYDROGEN,name:'Водород',formula:'H₂',state:'gas',density:0.083,heatCapacity:14300,conductivity:0.18,resistivity:1e16,color:[223,217,185],molarMass:0.002016},
  {id:METHANE,name:'Метан',formula:'CH₄',state:'gas',density:0.667,heatCapacity:2220,conductivity:0.034,resistivity:1e16,color:[133,188,151],molarMass:0.016043},
  {id:CARBON_DIOXIDE,name:'Углекислый газ',formula:'CO₂',state:'gas',density:1.83,heatCapacity:844,conductivity:0.0166,resistivity:1e16,color:[109,116,128],molarMass:0.044009},
- {id:SODIUM,name:'Натрий',formula:'Na',state:'solid',density:968,heatCapacity:1230,conductivity:142,resistivity:4.7e-8,color:[214,202,183],molarMass:0.022990},
+ {id:SODIUM,name:'Натрий',formula:'Na',state:'solid',movable:true,density:968,heatCapacity:1230,conductivity:142,resistivity:4.7e-8,color:[214,202,183],molarMass:0.022990,melt:{temperature:97.79,latentHeat:113090,target:MOLTEN_SODIUM}},
+ {id:MOLTEN_SODIUM,name:'Расплавленный натрий',formula:'Na',state:'liquid',density:927,heatCapacity:1385,conductivity:87,resistivity:1e-7,color:[234,187,112],molarMass:0.022990,initialTemperature:100,reactantForm:SODIUM,melt:{temperature:97.79,latentHeat:113090,target:SODIUM}},
+ {id:LITHIUM,name:'Литий',formula:'Li',state:'solid',movable:true,density:534,heatCapacity:3582,conductivity:84.8,resistivity:9.28e-8,color:[189,197,202],molarMass:0.00694,melt:{temperature:180.5,latentHeat:432276,target:MOLTEN_LITHIUM}},
+ {id:MOLTEN_LITHIUM,name:'Расплавленный литий',formula:'Li',state:'liquid',density:510,heatCapacity:4308,conductivity:45.36,resistivity:1e-7,color:[221,178,151],molarMass:0.00694,initialTemperature:250,reactantForm:LITHIUM,melt:{temperature:180.5,latentHeat:432276,target:LITHIUM}},
+ {id:POTASSIUM,name:'Калий',formula:'K',state:'solid',movable:true,density:859,heatCapacity:757,conductivity:102.5,resistivity:7.2e-8,color:[205,195,211],molarMass:0.039098,melt:{temperature:63.5,latentHeat:59594,target:MOLTEN_POTASSIUM}},
+ {id:MOLTEN_POTASSIUM,name:'Расплавленный калий',formula:'K',state:'liquid',density:828,heatCapacity:818,conductivity:100,resistivity:1.395e-7,color:[225,170,211],molarMass:0.039098,initialTemperature:70,reactantForm:POTASSIUM,melt:{temperature:63.5,latentHeat:59594,target:POTASSIUM}},
+ {id:LITHIUM_HYDROXIDE,name:'Гидроксид лития',formula:'LiOH',state:'solid',density:1460,heatCapacity:2070,conductivity:2.5,resistivity:1e10,color:[226,224,214],molarMass:0.023947},
+ {id:POTASSIUM_HYDROXIDE,name:'Гидроксид калия',formula:'KOH',state:'solid',density:2044,heatCapacity:1174,conductivity:0.5,resistivity:1e10,color:[225,222,218],molarMass:0.056105},
  {id:SODIUM_HYDROXIDE,name:'Гидроксид натрия',formula:'NaOH',state:'solid',density:2130,heatCapacity:1500,conductivity:0.5,resistivity:1e10,color:[215,215,205],molarMass:0.039997}
-].map(m => Object.freeze({...m,description:m.state==='gas'?'Газ':m.state==='liquid'?'Криогенная жидкость':'Реагент',breakdownField:3e6,transparent:m.state==='gas',refractiveIndex:m.state==='gas'?1.0003:undefined}));
+].map(m => Object.freeze({...m,description:m.state==='gas'?'Газ':m.id===LIQUID_OXYGEN?'Криогенная жидкость':m.state==='liquid'?'Расплав металла':'Реагент',breakdownField:3e6,transparent:m.state==='gas',refractiveIndex:m.state==='gas'?1.0003:undefined}));
