@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0c111b">
+  <title>Физическая Песочница</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <main class="app">
+    <header><div><span class="eyebrow">НАУЧНАЯ ПЕСОЧНИЦА</span><h1>Физическая <span>Песочница</span></h1></div><span class="status"><i></i> СИМУЛЯЦИЯ</span></header>
+    <section class="workspace" aria-label="Поле симуляции">
+      <div class="workspace-top"><span>ПОЛЕ СИМУЛЯЦИИ</span><span>240 × 160</span></div>
+      <div class="canvas-wrap"><canvas id="simulation" width="240" height="160" aria-label="Поле для рисования веществами"></canvas></div>
+      <div class="workspace-bottom"><span><span class="dot"></span> ДВИЖОК АКТИВЕН</span><span>Нарисуйте вещество на поле</span></div>
+    </section>
+    <section class="controls" aria-label="Управление симуляцией">
+      <div class="section-heading"><div><span class="eyebrow">ПАЛИТРА</span><h2>Выберите вещество</h2></div><span class="hint">Коснитесь поля, чтобы рисовать</span></div>
+      <div id="elements" class="elements"></div>
+      <div class="toolbar"><label for="time-scale">Время</label><select id="time-scale" aria-label="Масштаб времени"><option value="1">×1</option><option value="10">×10</option><option value="50">×50</option></select><label for="brush">Размер кисти <strong id="brush-value">4</strong></label><input id="brush" type="range" min="1" max="12" value="4"><div class="actions"><button id="heat" type="button" aria-pressed="false">♨ <span>Нагрев</span></button><button id="thermal" type="button" aria-pressed="false">◉ <span>Тепловизор</span></button><button id="clear" type="button">↺ <span>Очистить</span></button></div></div>
+      <p class="note">Этап 2 · Клеточная модель · Давление 1 атм</p>
+    </section>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
