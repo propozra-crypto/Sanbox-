@@ -1,6 +1,9 @@
 import { Thermodynamics } from '../physics/Thermodynamics.js';
 import { Mechanics } from '../physics/Mechanics.js';
 import { Electrics, Radiation } from '../physics/Electrics.js';
+import { Aerodynamics } from '../physics/Aerodynamics.js';
+import { Acoustics } from '../physics/Acoustics.js';
+import { Optics } from '../physics/Optics.js';
 
 export class Simulation {
   constructor(grid) {
@@ -9,6 +12,9 @@ export class Simulation {
     this.thermodynamics = new Thermodynamics(grid);
     this.electrics = new Electrics(grid);
     this.radiation = new Radiation(grid);
+    this.acoustics = new Acoustics(grid);
+    this.aerodynamics = new Aerodynamics(grid, this.acoustics);
+    this.optics = new Optics(grid);
   }
   setTimeScale(value) {
     if (![1,10,50].includes(value)) throw new RangeError('Недопустимый масштаб времени');
@@ -21,5 +27,8 @@ export class Simulation {
     this.electrics.step(elapsed);
     this.radiation.step(elapsed);
     this.thermodynamics.step(elapsed);
+    this.aerodynamics.step(elapsed);
+    this.acoustics.step();
+    this.optics.step();
   }
 }

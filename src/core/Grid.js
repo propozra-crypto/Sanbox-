@@ -10,7 +10,9 @@ export class Grid {
     this.elements = new Uint16Array(size);
     this.temperature = new Float32Array(size);
     this.charge = new Uint8Array(size);
-    this.pressure = new Uint8Array(size);
+    this.pressure = new Float32Array(size); // избыточное давление, Па
+    this.velocityX = new Float32Array(size); // м/с
+    this.velocityY = new Float32Array(size); // м/с
     this.phaseEnergy = new Float32Array(size);
     this.mass = new Float64Array(size); // кг; сохраняется при фазовых переходах
     this.voltage = new Float32Array(size); // В
@@ -29,6 +31,7 @@ export class Grid {
     this.isotopeAtoms.fill(0);
     this.charge.fill(0);
     this.pressure.fill(0);
+    this.velocityX.fill(0); this.velocityY.fill(0);
     this.phaseEnergy.fill(0);
   }
   inBounds(x, y) { return x >= 0 && x < this.width && y >= 0 && y < this.height; }
@@ -41,9 +44,10 @@ export class Grid {
     this.voltage[i] = 0; this.electrode[i] = NaN; this.neutrons[i] = 0;
     this.isotopeAtoms[i] = getElement(id).isotope?.molarMass ? this.mass[i] / getElement(id).isotope.molarMass * 6.02214076e23 : 0;
     this.charge[i] = this.pressure[i] = this.phaseEnergy[i] = 0;
+    this.velocityX[i] = this.velocityY[i] = 0;
   }
   swap(a, b) {
-    for (const field of [this.elements, this.temperature, this.charge, this.pressure, this.phaseEnergy, this.mass, this.voltage, this.electrode, this.neutrons, this.isotopeAtoms]) {
+    for (const field of [this.elements, this.temperature, this.charge, this.phaseEnergy, this.mass, this.velocityX, this.velocityY, this.voltage, this.electrode, this.neutrons, this.isotopeAtoms]) {
       const value = field[a]; field[a] = field[b]; field[b] = value;
     }
   }

@@ -1,12 +1,15 @@
 // Приблизительные свойства при 20–25 °C и атмосферном давлении.
 // Плотность кг/м³, теплоёмкость Дж/(кг·К), теплопроводность Вт/(м·К),
 // удельное электрическое сопротивление Ом·м, напряжённость пробоя В/м.
-export const AIR = 0, WATER = 1, SAND = 2, ICE = 3, STEAM = 4;
+export const AIR = 0, WATER = 1, SAND = 2, ICE = 3, STEAM = 4, GLASS = 5, SILVER = 6, ALUMINUM = 7;
 export const elements = Object.freeze([
-  Object.freeze({ id: AIR, name: 'Воздух', description: 'Газ', color: [16,25,36], density: 1.204, heatCapacity: 1005, conductivity: 0.026, resistivity: 1e16, breakdownField: 3e6, state: 'gas' }),
-  Object.freeze({ id: WATER, name: 'Вода', description: 'Жидкость', color: [56,151,219], density: 998.2, heatCapacity: 4182, conductivity: 0.6, resistivity: 1.82e5, breakdownField: 65e6, state: 'liquid', melt: { temperature: 0, latentHeat: 334000, target: ICE }, boil: { temperature: 100, latentHeat: 2257000, target: STEAM } }),
+  Object.freeze({ id: AIR, name: 'Воздух', description: 'Газ', color: [16,25,36], density: 1.204, heatCapacity: 1005, conductivity: 0.026, resistivity: 1e16, breakdownField: 3e6, state: 'gas', refractiveIndex: 1.00027, transparent: true }),
+  Object.freeze({ id: WATER, name: 'Вода', description: 'Жидкость', color: [56,151,219], density: 998.2, heatCapacity: 4182, conductivity: 0.6, resistivity: 1.82e5, breakdownField: 65e6, state: 'liquid', refractiveIndex: 1.333, transparent: true, melt: { temperature: 0, latentHeat: 334000, target: ICE }, boil: { temperature: 100, latentHeat: 2257000, target: STEAM } }),
   Object.freeze({ id: SAND, name: 'Песок', description: 'Сыпучее', color: [224,192,120], density: 2650, heatCapacity: 730, conductivity: 1.4, resistivity: 1e12, breakdownField: 1e7, state: 'granular' }),
-  Object.freeze({ id: ICE, name: 'Лёд', description: 'Твёрдое тело', color: [168,222,238], density: 916.7, heatCapacity: 2100, conductivity: 2.2, resistivity: 1e8, breakdownField: 1e7, state: 'solid', initialTemperature: 0, melt: { temperature: 0, latentHeat: 334000, target: WATER } }),
-  Object.freeze({ id: STEAM, name: 'Водяной пар', description: 'Газ', color: [185,198,210], density: 0.598, heatCapacity: 2000, conductivity: 0.025, resistivity: 1e16, breakdownField: 3e6, state: 'gas', initialTemperature: 100, boil: { temperature: 100, latentHeat: 2257000, target: WATER } })
+  Object.freeze({ id: ICE, name: 'Лёд', description: 'Твёрдое тело', color: [168,222,238], density: 916.7, heatCapacity: 2100, conductivity: 2.2, resistivity: 1e8, breakdownField: 1e7, state: 'solid', tensileStrength: 1, brittle: true, transparent: true, refractiveIndex: 1.31, initialTemperature: 0, melt: { temperature: 0, latentHeat: 334000, target: WATER } }),
+  Object.freeze({ id: STEAM, name: 'Водяной пар', description: 'Газ', color: [185,198,210], density: 0.598, heatCapacity: 2000, conductivity: 0.025, resistivity: 1e16, breakdownField: 3e6, state: 'gas', transparent: true, refractiveIndex: 1.0003, initialTemperature: 100, boil: { temperature: 100, latentHeat: 2257000, target: WATER } }),
+  Object.freeze({ id: GLASS, name: 'Стекло', description: 'Твёрдое тело', color: [130,180,190], density: 2500, heatCapacity: 840, conductivity: 1, resistivity: 1e12, breakdownField: 1e7, state: 'solid', tensileStrength: 40, brittle: true, transparent: true, refractiveIndex: 1.5 }),
+  Object.freeze({ id: SILVER, name: 'Серебро', description: 'Металл', color: [200,210,220], density: 10490, heatCapacity: 235, conductivity: 429, resistivity: 1.59e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 170, reflective: true }),
+  Object.freeze({ id: ALUMINUM, name: 'Алюминий', description: 'Металл', color: [165,177,185], density: 2700, heatCapacity: 897, conductivity: 237, resistivity: 2.65e-8, breakdownField: Infinity, state: 'solid', tensileStrength: 90, reflective: true })
 ]);
 export const getElement = id => elements[id];

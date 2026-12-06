@@ -18,10 +18,11 @@
     <section class="controls" aria-label="Управление симуляцией">
       <div class="section-heading"><div><span class="eyebrow">ПАЛИТРА</span><h2>Выберите вещество</h2></div><span class="hint">Коснитесь поля, чтобы рисовать</span></div>
       <div id="elements" class="elements"></div>
-      <div class="toolbar"><label for="time-scale">Время</label><select id="time-scale" aria-label="Масштаб времени"><option value="1">×1</option><option value="10">×10</option><option value="50">×50</option></select><label for="brush">Размер кисти <strong id="brush-value">4</strong></label><input id="brush" type="range" min="1" max="12" value="4"><div class="actions"><button id="heat" type="button" aria-pressed="false">♨ <span>Нагрев</span></button><button id="thermal" type="button" aria-pressed="false">◉ <span>Тепловизор</span></button><button id="clear" type="button">↺ <span>Очистить</span></button></div></div>
-      <p class="note">Этап 2 · Клеточная модель · Давление 1 атм</p>
+      <div class="toolbar"><label for="time-scale">Время</label><select id="time-scale" aria-label="Масштаб времени"><option value="1">×1</option><option value="10">×10</option><option value="50">×50</option></select><label for="brush">Размер кисти <strong id="brush-value">4</strong></label><input id="brush" type="range" min="1" max="12" value="4"><div class="actions"><button id="shock" type="button" aria-pressed="false">◈ <span>Удар</span></button><button id="light" type="button" aria-pressed="false">✦ <span>Свет</span></button><button id="catalog-open" type="button">☷ <span>Справочник</span></button><button id="heat" type="button" aria-pressed="false">♨ <span>Нагрев</span></button><button id="thermal" type="button" aria-pressed="false">◉ <span>Тепловизор</span></button><button id="clear" type="button">↺ <span>Очистить</span></button></div></div>
+      <p class="note">Этап 3 · Приближённая клеточная модель</p>
     </section>
   </main>
+  <dialog id="catalog"><div class="catalog-header"><h2>Справочник веществ</h2><button id="catalog-close" type="button">Закрыть</button></div><p>Справочные записи не добавляются на поле. Неизвестные свойства обозначены «нет данных».</p><input id="catalog-search" type="search" placeholder="Название или формула" aria-label="Поиск вещества"><div id="catalog-list"></div></dialog>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>

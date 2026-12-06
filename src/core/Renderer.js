@@ -19,5 +19,6 @@ export class Renderer {
       pixels[p] = color[0]; pixels[p + 1] = color[1]; pixels[p + 2] = color[2]; pixels[p + 3] = 255;
     }
     this.context.putImageData(this.image, 0, 0);
+    if (this.optics) { this.context.fillStyle = '#fff6a0'; for (const p of this.optics.photons) this.context.fillRect(Math.floor(p.x), Math.floor(p.y), 1, 1); }
   }
 }

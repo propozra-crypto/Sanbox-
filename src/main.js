@@ -7,6 +7,7 @@ const canvas = document.querySelector('#simulation');
 const grid = new Grid();
 const simulation = new Simulation(grid);
 const renderer = new Renderer(canvas, grid);
+renderer.optics = simulation.optics;
 new UI(grid, renderer, canvas, simulation);
 // Ограниченный фиксированный шаг не пытается догонять время после фонового режима.
 let previous = 0, accumulator = 0;
