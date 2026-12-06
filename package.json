@@ -6,13 +6,16 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node --test",
-    "android:sync": "npm run build && npx cap sync android"
+    "android:sync": "npm run build && npx cap sync android",
+    "test:browser": "node tests/browser/gpu-smoke.mjs",
+    "benchmark": "node scripts/benchmark.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.4",
     "@capacitor/core": "^7.4.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.4"
+    "@capacitor/cli": "^7.4.4",
+    "playwright-core": "^1.65.2"
   }
 }

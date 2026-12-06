@@ -1,3 +1,4 @@
+import { GpuRenderer } from './GpuRenderer.js';
 import { getElement } from '../elements/Registry.js';
 export function thermalColor(temp) {
   const t=Math.max(0,Math.min(1,(temp+273.15)/5273.15));
@@ -28,4 +29,18 @@ export class Renderer {
     }
     if(this.optics) {this.context.fillStyle='#fff6a0';for(const p of this.optics.photons)this.context.fillRect(Math.floor(p.x),Math.floor(p.y),1,1);}
   }
+}
+
+// Создаём WebGL до 2D: один canvas не может иметь два разных контекста.
+export function createRenderer(canvas, grid) {
+  let gl;
+  try { gl=canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false}); } catch { gl=null; }
+  if(gl) {
+    try { return new GpuRenderer(canvas,grid,gl); }
+    catch {
+      // Если шейдер не скомпилировался, используем новый canvas для 2D.
+      const replacement=canvas.cloneNode(false);canvas.replaceWith(replacement);canvas=replacement;
+    }
+  }
+  return new Renderer(canvas,grid);
 }

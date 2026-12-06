@@ -39,9 +39,10 @@ export const elements = [
     melt:{temperature:800.7,latentHeat:481800,target:202}}),
   ...machineMaterials
 ];
-const byId = new Map(elements.map(element => [element.id, element]));
+const byId = new Array(65536);
+for (const element of elements) byId[element.id] = element;
 export function registerCustom(element) {
-  if (!Number.isInteger(element.id) || element.id < 1000 || element.id > 65535 || byId.has(element.id)) throw new Error('Недопустимый или занятый номер элемента');
-  const frozen = Object.freeze(element); elements.push(frozen); byId.set(frozen.id, frozen); return frozen;
+  if (!Number.isInteger(element.id) || element.id < 1000 || element.id > 65535 || byId[element.id] !== undefined) throw new Error('Недопустимый или занятый номер элемента');
+  const frozen = Object.freeze(element); elements.push(frozen); byId[frozen.id] = frozen; return frozen;
 }
-export const getElement = id => byId.get(id);
+export const getElement = id => byId[id];

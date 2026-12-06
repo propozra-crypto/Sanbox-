@@ -63,6 +63,7 @@ export class Radiation {
   constructor(grid) { this.grid = grid; }
   step(dt) {
     for (let i = 0; i < this.grid.elements.length; i++) {
+      if (!(this.grid.isotopeAtoms[i] > 0)) continue;
       const isotope = getElement(this.grid.elements[i]).isotope;
       if (isotope) decayIsotope(this.grid, i, dt, isotope);
     }

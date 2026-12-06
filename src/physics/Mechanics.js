@@ -21,6 +21,11 @@ export class Mechanics {
       const reverse = (this.tick + y) % 2 === 0, x = reverse ? g.width - 1 - n : n, i = y * g.width + x;
       if (this.moved[i]) continue;
       const material = getElement(g.elements[i]), d = reverse ? 1 : -1;
+      // Воздух в окружении воздуха не может изменить положение.
+      if (g.elements[i] === 0 && y > 0 &&
+          g.elements[i-g.width] === 0 &&
+          (x === 0 || g.elements[i-g.width-1] === 0) &&
+          (x === g.width-1 || g.elements[i-g.width+1] === 0)) continue;
       if (material.state === 'granular' || material.state === 'liquid' || material.movable) {
         const dirs = [[0,1],[d,1],[-d,1]];
         if (material.movable && y > 0) {

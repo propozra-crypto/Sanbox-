@@ -25,6 +25,8 @@ jobs:
           test -x "$ANDROID_HOME/build-tools/35.0.0/aapt"
       - run: npm ci
       - run: npm test
+      - name: Проверка WebGL2 и 2D
+        run: npm run test:browser
       - run: npm run build
       - run: npx cap sync android
       - name: Сборка debug APK

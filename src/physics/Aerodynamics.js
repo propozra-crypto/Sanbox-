@@ -15,6 +15,18 @@ export class Aerodynamics {
   step(dt) {
     if (!(dt > 0) || !Number.isFinite(dt)) return;
     const g = this.grid, { width:w, height:h } = g;
+    // Для покоящейся среды при комнатной температуре адвекция не меняет поля.
+    // Проверяем все клетки, в том числе моды и непосредственно изменённые массивы.
+    let stationary=true, allGas=true;
+    for(let i=0;i<g.elements.length;i++) {
+      if(g.velocityX[i]!==0 || g.velocityY[i]!==0 || g.temperature[i]!==22) stationary=false;
+      if(getElement(g.elements[i]).state!=='gas') allGas=false;
+      if(!stationary && !allGas) break;
+    }
+    if(stationary) {
+      if(allGas) g.pressure.fill(0); else this.closedGasPressure();
+      return;
+    }
     // Полулагранжева адвекция ближайшей клеткой, диффузия и затухание.
     // Ограничение шага предотвращает скачки на размерах поля.
     const t = Math.min(dt, 1 / 60), damping = Math.exp(-1.5 * t);
