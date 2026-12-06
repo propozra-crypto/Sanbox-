@@ -22,7 +22,7 @@ export function addEnergy(grid, i, joules) {
       continue;
     }
     const transition = rising
-      ? (material.state === 'solid' ? material.melt || material.sublime : material.state === 'liquid' ? material.boil : null)
+      ? ((material.state === 'solid' || material.state === 'granular') ? material.melt || material.sublime : material.state === 'liquid' ? material.boil : null)
       : (material.state === 'gas' ? material.boil || material.sublime : material.state === 'liquid' ? material.melt : null);
     if (!transition) {
       grid.temperature[i] = Math.max(ABSOLUTE_ZERO, grid.temperature[i] + remaining / capacity);

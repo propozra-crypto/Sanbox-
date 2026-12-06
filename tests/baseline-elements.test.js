@@ -51,3 +51,9 @@ test('галлий плавится и кристаллизуется, сохр�
  addEnergy(g,0,-heat);assert.equal(g.elements[0],131);assert.equal(g.mass[0],mass);
  assert.equal(linkedElement(catalog.find(c=>c.id==='элемент-31-жидкость')).id,201);
 });
+test('сыпучая соль падает и плавится с обратной кристаллизацией',()=>{
+ const g=new Grid(1,2);g.set(0,0,202);new Mechanics(g).step();assert.equal(g.elements[1],202);
+ g.temperature[1]=800.7;const mass=g.mass[1], heat=mass*481800;addEnergy(g,1,heat/2);assert.equal(g.elements[1],202);addEnergy(g,1,heat/2);assert.equal(g.elements[1],203);assert.equal(g.mass[1],mass);
+ addEnergy(g,1,-heat);assert.equal(g.elements[1],202);assert.equal(g.mass[1],mass);
+ for(const id of ['Минералы и материалы-16','Минералы и материалы-28'])assert.equal(linkedElement(catalog.find(c=>c.id===id)).id,202);
+});

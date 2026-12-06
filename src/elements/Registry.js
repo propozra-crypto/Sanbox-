@@ -31,6 +31,12 @@ export const elements = [
   Object.freeze({id:201, name:'Жидкий галлий', formula:'Ga', state:'liquid', description:'Расплав галлия: свойства около точки плавления',
     density:6095, heatCapacity:381.5, conductivity:32, resistivity:1/2.22e6, breakdownField:Infinity,
     color:[185,189,197], initialTemperature:30, reflective:true, melt:{temperature:29.7646,latentHeat:80175,target:131}}),
+  Object.freeze({id:202,name:'Поваренная соль',formula:'NaCl',state:'granular',description:'Кристаллическая соль; растворение пока не моделируется',
+    density:2165,heatCapacity:854,conductivity:6.15,resistivity:null,breakdownField:Infinity,color:[235,232,220],
+    meltingPoint:800.7,refractiveIndex:1.544,melt:{temperature:800.7,latentHeat:481800,target:203}}),
+  Object.freeze({id:203,name:'Расплавленная соль',formula:'NaCl',state:'liquid',description:'Расплав хлорида натрия; электролиз пока не моделируется',
+    density:1556,heatCapacity:830,conductivity:0.5,resistivity:1/87.09,breakdownField:Infinity,color:[248,195,110],initialTemperature:810,
+    melt:{temperature:800.7,latentHeat:481800,target:202}}),
   ...machineMaterials
 ];
 const byId = new Map(elements.map(element => [element.id, element]));
